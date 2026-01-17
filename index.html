@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venn Diagram 2026: Red Flags at Green Flags sa Relasyon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .venn-container {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .red-circle {
+            background-color: rgba(255, 99, 71, 0.6);
+            left: 100px;
+            top: 75px;
+            border: 3px solid rgba(255, 99, 71, 0.8);
+        }
+
+        .green-circle {
+            background-color: rgba(50, 205, 50, 0.6);
+            right: 100px;
+            top: 75px;
+            border: 3px solid rgba(50, 205, 50, 0.8);
+        }
+
+        .circle h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .flag-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .flag-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .flag-item.speaking {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .intersection {
+            position: absolute;
+            width: 200px;
+            height: 350px;
+            left: 300px;
+            top: 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .intersection h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 20px;
+        }
+
+        .image-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 2s ease;
+            cursor: pointer;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+
+        .image-card:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.05);
+        }
+
+        .image-card.glowing {
+            animation: colorGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes colorGlow {
+            0% {
+                box-shadow: 0 0 10px rgba(255, 99, 71, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(50, 205, 50, 0.7);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(255, 99, 71, 0.7);
+            }
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: white;
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn.active {
+            background: #333;
+            color: white;
+        }
+
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voice-indicator.active {
+            display: flex;
+        }
+
+        .voice-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #333;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .venn-container {
+                width: 100%;
+                max-width: 600px;
+                height: 600px;
+            }
+
+            .circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .red-circle {
+                left: 50px;
+                top: 150px;
+            }
+
+            .green-circle {
+                right: 50px;
+                top: 150px;
+            }
+
+            .intersection {
+                left: 200px;
+                top: 150px;
+                width: 200px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Venn Diagram 2026</h1>
+        <p class="subtitle">Red Flags at Green Flags sa Relasyon</p>
+    </header>
+
+    <main>
+        <div class="venn-container">
+            <div class="circle red-circle">
+                <h2>Red Flags</h2>
+                <div class="flag-item" data-voice="female" data-text="Hindi pa nakamove on sa dating kasintahan">Unresolved Exes</div>
+                <div class="flag-item" data-voice="male" data-text="Pagkakasal sa taong may kasintahan o third party">Infidelity</div>
+                <div class="flag-item" data-voice="female" data-text="Mapaghiya at mapagselos na ugali">Jealousy</div>
+                <div class="flag-item" data-voice="male" data-text="Hindi mature na pag-uugali">Immaturity</div>
+                <div class="flag-item" data-voice="female" data-text="Pansamantalang relasyon lamang">Temporary</div>
+            </div>
+
+            <div class="circle green-circle">
+                <h2>Green Flags</h2>
+                <div class="flag-item" data-voice="male" data-text="Walang paghiya at selos">No Jealousy</div>
+                <div class="flag-item" data-voice="female" data-text="Permanenteng relasyon">Permanent</div>
+                <div class="flag-item" data-voice="male" data-text="Pagiging mature sa relasyon">Maturity</div>
+                <div class="flag-item" data-voice="female" data-text="Tapatan nang walang kasal">Faithful</div>
+                <div class="flag-item" data-voice="male" data-text="Bagong simula sa relasyon">New Beginnings</div>
+            </div>
+
+            <div class="intersection">
+                <h3>Komon na Aspeto</h3>
+                <div class="flag-item" data-voice="female" data-text="Paggamit ng utak at puso sa relasyon">Utak at Puso</div>
+                <div class="flag-item" data-voice="male" data-text="Pagtanggap at pag-move on">Acceptance</div>
+                <div class="flag-item" data-voice="female" data-text="Komitment sa relasyon">Commitment</div>
+            </div>
+        </div>
+
+        <div class="image-container">
+            <div class="image-card" id="image1">
+                <img src="https://picsum.photos/seed/redflags2026/200/200.jpg" alt="Red Flags">
+            </div>
+            <div class="image-card" id="image2">
+                <img src="https://picsum.photos/seed/greenflags2026/200/200.jpg" alt="Green Flags">
+            </div>
+            <div class="image-card" id="image3">
+                <img src="https://picsum.photos/seed/relationship2026/200/200.jpg" alt="Relationship">
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="maleVoice">Lalaking Boses</button>
+            <button class="btn" id="femaleVoice">Babae Boses</button>
+            <button class="btn" id="toggleGlow">I-toggle ang Glow</button>
+        </div>
+    </main>
+
+    <div class="voice-indicator" id="voiceIndicator">
+        <div class="voice-icon"></div>
+        <span>Nagsasalita...</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all flag items
+            const flagItems = document.querySelectorAll('.flag-item');
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const maleVoiceBtn = document.getElementById('maleVoice');
+            const femaleVoiceBtn = document.getElementById('femaleVoice');
+            const toggleGlowBtn = document.getElementById('toggleGlow');
+            const imageCards = document.querySelectorAll('.image-card');
+            
+            let selectedVoice = 'female';
+            let glowEnabled = true;
+            
+            // Initialize speech synthesis
+            const synth = window.speechSynthesis;
+            let voices = [];
+            
+            // Load voices
+            function loadVoices() {
+                voices = synth.getVoices();
+            }
+            
+            // Load voices on page load
+            loadVoices();
+            
+            // Reload voices when they change (Chrome needs this)
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = loadVoices;
+            }
+            
+            // Function to speak text
+            function speak(text, gender) {
+                // Cancel any ongoing speech
+                synth.cancel();
+                
+                // Create a new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set language to Filipino (Tagalog)
+                utterance.lang = 'tl-PH';
+                
+                // Find a voice that matches the gender preference
+                if (voices.length > 0) {
+                    const genderVoices = voices.filter(voice => {
+                        if (gender === 'male') {
+                            return voice.name.includes('Male') || voice.name.includes('male');
+                        } else {
+                            return voice.name.includes('Female') || voice.name.includes('female');
+                        }
+                    });
+                    
+                    // If we found a matching voice, use it
+                    if (genderVoices.length > 0) {
+                        utterance.voice = genderVoices[0];
+                    } else {
+                        // Otherwise, use the first available voice
+                        utterance.voice = voices[0];
+                    }
+                }
+                
+                // Set rate and pitch
+                utterance.rate = 0.9;
+                utterance.pitch = gender === 'male' ? 0.8 : 1.1;
+                
+                // Show voice indicator
+                voiceIndicator.classList.add('active');
+                
+                // Handle events
+                utterance.onend = function() {
+                    voiceIndicator.classList.remove('active');
+                };
+                
+                // Speak
+                synth.speak(utterance);
+            }
+            
+            // Add click event to flag items
+            flagItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove speaking class from all items
+                    flagItems.forEach(i => i.classList.remove('speaking'));
+                    
+                    // Add speaking class to this item
+                    this.classList.add('speaking');
+                    
+                    // Get text and voice preference
+                    const text = this.getAttribute('data-text');
+                    const voice = this.getAttribute('data-voice');
+                    
+                    // Speak the text
+                    speak(text, voice);
+                    
+                    // Remove speaking class after speech ends
+                    setTimeout(() => {
+                        this.classList.remove('speaking');
+                    }, 3000);
+                });
+            });
+            
+            // Voice selection buttons
+            maleVoiceBtn.addEventListener('click', function() {
+                selectedVoice = 'male';
+                maleVoiceBtn.classList.add('active');
+                femaleVoiceBtn.classList.remove('active');
+                speak("Lalaking boses ang napili", 'male');
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                selectedVoice = 'female';
+                femaleVoiceBtn.classList.add('active');
+                maleVoiceBtn.classList.remove('active');
+                speak("Babaeng boses ang napili", 'female');
+            });
+            
+            // Toggle glow for images
+            toggleGlowBtn.addEventListener('click', function() {
+                glowEnabled = !glowEnabled;
+                
+                imageCards.forEach(card => {
+                    if (glowEnabled) {
+                        card.classList.add('glowing');
+                    } else {
+                        card.classList.remove('glowing');
+                    }
+                });
+                
+                // Announce the change
+                speak(glowEnabled ? "Glow effect ay naka-on" : "Glow effect ay naka-off", selectedVoice);
+            });
+            
+            // Add click event to images
+            imageCards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    const messages = [
+                        "Red flags na dapat iwasan sa relasyon",
+                        "Green flags na hanapin sa relasyon",
+                        "Ang pagkakabalanse ng red at green flags"
+                    ];
+                    
+                    speak(messages[index], selectedVoice);
+                    
+                    // Toggle glow on this image
+                    this.classList.toggle('glowing');
+                });
+            });
+            
+            // Initialize with female voice button active
+            femaleVoiceBtn.classList.add('active');
+            
+            // Initialize glow on images
+            if (glowEnabled) {
+                imageCards.forEach(card => {
+                    card.classList.add('glowing');
+                });
+            }
+            
+            // Welcome message
+            setTimeout(() => {
+                speak("Maligayang pagdating sa Venn Diagram 2026: Red Flags at Green Flags sa Relasyon. I-click ang mga salita upang marinig ang mga detalye.", 'female');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
